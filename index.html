@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Habit Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo-container">
+                <div class="logo-icon">✨</div>
+                <h1>My Habit Tracker</h1>
+            </div>
+            <p id="current-date"></p>
+        </header>
+
+        <section class="dashboard">
+            <div class="stats-grid">
+                <div class="stats-card">
+                    <div class="card-icon">📋</div>
+                    <div class="card-info">
+                        <h3>Total Habits</h3>
+                        <p id="total-habits-count">0</p>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <div class="card-icon">✅</div>
+                    <div class="card-info">
+                        <h3>Completed</h3>
+                        <p id="completed-today-count">0</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="progress-card">
+                <div class="progress-header">
+                    <h3>Daily Progress</h3>
+                    <span id="progress-percentage">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="add-habit-section">
+            <form id="add-habit-form">
+                <input type="text" id="habit-input" placeholder="Enter a new habit..." required>
+                <button type="submit" class="btn-primary">
+                    <span>+</span> Add
+                </button>
+            </form>
+        </section>
+
+        <section class="habits-list-section">
+            <h2>Today's Habits</h2>
+            <ul id="habits-list">
+                <!-- Habits will be rendered here dynamically -->
+            </ul>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

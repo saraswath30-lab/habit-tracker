@@ -1,0 +1,439 @@
+:root {
+    --bg-color: #faf9f6;
+    --card-bg: #ffffff;
+    --text-primary: #2d3436;
+    --text-secondary: #636e72;
+
+    /* Elegant Pastel Palette */
+    --pastel-pink: #ffb7b2;
+    --pastel-blue: #a3d8f4;
+    --pastel-purple: #c5b4e3;
+    --pastel-green: #b9e4c9;
+    --pastel-yellow: #fdfd96;
+
+    --btn-primary: #a3c4f3;
+    --btn-primary-hover: #8eb3e6;
+
+    --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.03);
+    --shadow-md: 0 10px 20px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 15px 30px rgba(0, 0, 0, 0.08);
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-full: 9999px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 520px;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-top: 20px;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 5px;
+}
+
+.logo-icon {
+    font-size: 2rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    background: linear-gradient(135deg, #74b9ff, #a29bfe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+header #current-date {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* Dashboard */
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.stats-grid {
+    display: flex;
+    gap: 15px;
+}
+
+.stats-card {
+    flex: 1;
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stats-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.card-icon {
+    font-size: 2rem;
+    background: var(--bg-color);
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+}
+
+.card-info h3 {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.card-info p {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1;
+}
+
+/* Progress Card */
+.progress-card {
+    background: var(--card-bg);
+    padding: 20px 25px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.progress-header h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.progress-header span {
+    font-weight: 700;
+    color: var(--pastel-blue);
+    font-size: 1.1rem;
+}
+
+.progress-bar-container {
+    height: 12px;
+    background-color: var(--bg-color);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--pastel-blue), var(--pastel-purple));
+    border-radius: var(--radius-full);
+    transition: width 0.8s cubic-bezier(0.1, 0.7, 0.1, 1);
+}
+
+/* Add Habit Form */
+.add-habit-section {
+    margin-bottom: 35px;
+}
+
+#add-habit-form {
+    display: flex;
+    gap: 12px;
+    background: var(--card-bg);
+    padding: 10px;
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-sm);
+}
+
+#habit-input {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    background: transparent;
+    font-size: 1.05rem;
+    font-family: inherit;
+    outline: none;
+    color: var(--text-primary);
+}
+
+#habit-input::placeholder {
+    color: #a0aab2;
+}
+
+.btn-primary {
+    padding: 12px 28px;
+    border: none;
+    border-radius: var(--radius-full);
+    background: var(--btn-primary);
+    color: white;
+    font-weight: 600;
+    font-size: 1.05rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary:hover {
+    background: var(--btn-primary-hover);
+    transform: scale(1.02);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+/* Habits List */
+.habits-list-section h2 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding-left: 5px;
+}
+
+#habits-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.habit-item {
+    background: var(--card-bg);
+    padding: 18px 22px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+    border-left: 6px solid var(--pastel-pink);
+    animation: slideIn 0.3s ease-out forwards;
+}
+
+.habit-item:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateX(4px);
+}
+
+.habit-item:nth-child(2n) {
+    border-left-color: var(--pastel-blue);
+}
+
+.habit-item:nth-child(3n) {
+    border-left-color: var(--pastel-purple);
+}
+
+.habit-item:nth-child(4n) {
+    border-left-color: var(--pastel-green);
+}
+
+.habit-item.completed {
+    opacity: 0.6;
+    background: #fdfdfd;
+    border-left-color: #e0e0e0 !important;
+}
+
+.habit-item.completed:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+}
+
+.habit-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.habit-name {
+    font-size: 1.15rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.habit-item.completed .habit-name {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+}
+
+.habit-streak {
+    font-size: 0.9rem;
+    color: #ff8fa3;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff0f3;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+}
+
+.habit-item.completed .habit-streak {
+    background: #f0f0f0;
+    color: #999;
+}
+
+.habit-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.complete-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--pastel-green);
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.complete-btn:hover {
+    background: #e8f5e9;
+}
+
+.complete-btn.active {
+    background: var(--pastel-green);
+    border-color: var(--pastel-green);
+}
+
+.complete-btn.active::after {
+    content: '✓';
+    color: #2d3436;
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: #ffb7b2;
+    cursor: pointer;
+    font-size: 1.5rem;
+    opacity: 0.5;
+    transition: all 0.2s ease;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-btn:hover {
+    opacity: 1;
+    color: #ff8fa3;
+    transform: scale(1.1) rotate(90deg);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    .stats-grid {
+        flex-direction: column;
+    }
+
+    #add-habit-form {
+        padding: 5px;
+    }
+
+    #habit-input {
+        padding: 12px 15px;
+        font-size: 1rem;
+    }
+
+    .btn-primary {
+        padding: 12px 20px;
+    }
+
+    .habit-item {
+        padding: 15px;
+    }
+
+    .card-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.5rem;
+    }
+}
